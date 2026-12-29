@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Russo One", system-ui, sans-serif;
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0d1117;
+    color: #f4f1ea;
+    font-family: "Russo One", system-ui, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button,
+  input,
+  select {
+    font-family: inherit;
+  }
+}
+
+.retro-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  pointer-events: none;
+}
+
+.hud-text-shadow {
+  text-shadow:
+    2px 2px 0 #090b10,
+    -1px -1px 0 #090b10,
+    1px -1px 0 #090b10,
+    -1px 1px 0 #090b10;
+}
+
+.retro-panel {
+  background: rgba(13, 17, 23, 0.9);
+  border: 2px solid #2b3545;
+  box-shadow: 0 8px 0 rgba(5, 7, 10, 0.72);
+}
+
+.retro-button-primary {
+  background: #d9252a;
+  color: #f4f1ea;
+  border: 2px solid #ff6b6e;
+  box-shadow: 0 4px 0 #7b1014;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.retro-button-primary:hover:not(:disabled) {
+  background: #e93036;
+}
+
+.retro-button-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #7b1014;
+}
+
+.retro-button-secondary {
+  background: #171e29;
+  color: #f4f1ea;
+  border: 2px solid #354256;
+  box-shadow: 0 4px 0 #090c11;
+  transition: transform 90ms ease, box-shadow 90ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.retro-button-secondary:hover:not(:disabled) {
+  background: #202a39;
+  border-color: #0093d0;
+}
+
+.retro-button-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #090c11;
+}
+
+.retro-button-blue {
+  background: #0093d0;
+  color: #090c11;
+  border: 2px solid #59c9f7;
+  box-shadow: 0 4px 0 #004e70;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.retro-button-blue:hover:not(:disabled) {
+  background: #1aa5df;
+}
+
+.retro-button-blue:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #004e70;
+}
+
+.m-stripe-bar {
+  background: linear-gradient(
+    90deg,
+    #0093d0 0%,
+    #0093d0 33.33%,
+    #1d3c8c 33.33%,
+    #1d3c8c 66.66%,
+    #d9252a 66.66%,
+    #d9252a 100%
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-scanlines {
+    display: none;
+  }
+}
+
+div#root:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(2) > svg:nth-of-type(1) > rect:nth-of-type(2) {
+  background-color: #000000;
+  fill: #000000;
+}

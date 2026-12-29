@@ -1,0 +1,6 @@
+{
+  "name": "Bayern GP '92",
+  "description": "A retro pseudo-3D arcade racing game featuring iconic BMW cars and real-time WebSocket multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
